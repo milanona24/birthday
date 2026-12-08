@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#9bb98a">
+  <title>Kejutan kecil untukmu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-locked">
+  <div class="petals" id="petals" aria-hidden="true"></div>
+
+  <!-- Sampul -->
+  <section id="cover" class="cover" aria-label="Sampul kejutan">
+    <div class="cover-inner">
+      <!-- Amplop + surat yang melayang bergelombang (tetap di tempat) -->
+      <svg class="mail-art" viewBox="0 0 240 230" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="ripple" x="-10%" y="-10%" width="120%" height="125%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="1" seed="3" result="noise">
+              <animate attributeName="baseFrequency" dur="9s" values="0.012 0.018;0.018 0.012;0.012 0.018" repeatCount="indefinite"/>
+            </feTurbulence>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </defs>
+        <ellipse class="mail-shadow" cx="120" cy="216" rx="62" ry="8" fill="#58774a" opacity=".14"/>
+        <g class="mail">
+          <g filter="url(#ripple)">
+            <path d="M30 92h180v86a12 12 0 0 1-12 12H42a12 12 0 0 1-12-12z" fill="#cfe0c2" stroke="#9bb98a" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M30 92 120 28 210 92z" fill="#f7bfd0" stroke="#e48aa6" stroke-width="3" stroke-linejoin="round"/>
+            <g class="mail-paper">
+              <rect x="52" y="50" width="136" height="98" rx="6" fill="#fffaf2" stroke="#f1d3dc" stroke-width="2"/>
+              <path d="M68 68h104M68 82h104M68 96h62" fill="none" stroke="#f7bfd0" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <path d="M30 92 120 152 210 92v86a12 12 0 0 1-12 12H42a12 12 0 0 1-12-12z" fill="#e4eed9" stroke="#9bb98a" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="120" cy="156" r="17" fill="#fde8ee" stroke="#f7bfd0" stroke-width="2"/>
+            <path d="M120 167c-8-5-12-9-12-13a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 4-4 8-12 13z" fill="#c23a63"/>
+          </g>
+          <g transform="translate(34 58)"><path class="sparkle s1" d="M0-8 2.2-2.2 8 0 2.2 2.2 0 8-2.2 2.2-8 0-2.2-2.2z" fill="#f7bfd0"/></g>
+          <g transform="translate(208 46)"><path class="sparkle s2" d="M0-8 2.2-2.2 8 0 2.2 2.2 0 8-2.2 2.2-8 0-2.2-2.2z" fill="#9bb98a"/></g>
+          <g transform="translate(200 172)"><path class="sparkle s3" d="M0-6 1.7-1.7 6 0 1.7 1.7 0 6-1.7 1.7-6 0-1.7-1.7z" fill="#e48aa6"/></g>
+        </g>
+      </svg>
+      <p class="cover-kicker" id="cover-kicker"></p>
+      <p class="cover-title" id="cover-title"></p>
+      <button id="open-btn" class="btn btn-berry" type="button"></button>
+    </div>
+  </section>
+
+  <button id="music-btn" class="music-btn" type="button" hidden aria-pressed="false" aria-label="Putar musik">♪</button>
+
+  <main id="main" inert>
+    <!-- Hero -->
+    <header class="hero" id="top">
+      <div class="wrap">
+        <span class="chip" id="hero-chip"></span>
+        <h1 id="hero-title" tabindex="-1"><span id="hero-headline"></span><br><em id="hero-name"></em></h1>
+        <p class="hero-sub" id="hero-sub"></p>
+        <div class="counter reveal" id="counter" hidden>
+          <span class="counter-num" id="counter-num">0</span>
+          <span class="counter-label" id="counter-label"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Surat -->
+    <section class="section" id="letter">
+      <div class="wrap narrow">
+        <article class="letter reveal">
+          <h2 id="letter-title"></h2>
+          <div class="ticker" id="letter-ticker" aria-hidden="true"><div class="ticker-track" id="ticker-track"></div></div>
+          <div id="letter-body"></div>
+          <p class="signature"><span id="letter-sign"></span><br><strong id="letter-from"></strong></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Galeri -->
+    <section class="section section-pink" id="gallery">
+      <div class="wrap">
+        <h2 class="section-title" id="gallery-title"></h2>
+        <p class="section-sub" id="gallery-sub"></p>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- Linimasa -->
+    <section class="section" id="moments">
+      <div class="wrap">
+        <h2 class="section-title" id="moments-title"></h2>
+        <p class="section-sub" id="moments-sub"></p>
+        <ol class="timeline" id="moments-list"></ol>
+      </div>
+    </section>
+
+    <!-- Alasan -->
+    <section class="section section-matcha" id="reasons">
+      <div class="wrap">
+        <h2 class="section-title" id="reasons-title"></h2>
+        <p class="section-sub" id="reasons-sub"></p>
+        <div class="reasons-grid" id="reasons-grid"></div>
+      </div>
+    </section>
+
+    <!-- Penutup -->
+    <section class="section" id="finale">
+      <div class="wrap narrow">
+        <div class="finale reveal">
+          <h2 id="finale-title"></h2>
+          <p id="finale-text"></p>
+          <button id="finale-btn" class="btn btn-cream" type="button"></button>
+          <p class="finale-secret" id="finale-secret" role="status" aria-live="polite" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mini game mesin capit -->
+    <section class="section section-matcha claw-section" id="claw-game">
+      <div class="wrap narrow">
+        <h2 class="section-title" id="claw-title"></h2>
+        <p class="section-sub" id="claw-sub"></p>
+        <div class="claw-machine reveal" id="claw-machine">
+          <div class="claw-window" aria-label="Mesin capit dengan lima hadiah">
+            <div class="claw-rail" aria-hidden="true"></div>
+            <div class="claw-head" id="claw-head" aria-hidden="true">
+              <span class="claw-rope"></span>
+              <span class="claw-grabber"><i></i><i></i></span>
+            </div>
+            <div class="claw-prizes" aria-hidden="true">
+              <span>🌷</span>
+              <span>🍓</span>
+              <span class="claw-bear">🧸</span>
+              <span>🌼</span>
+              <span>💚</span>
+            </div>
+            <div class="claw-shelf" aria-hidden="true"></div>
+          </div>
+          <div class="claw-controls">
+            <button class="claw-control" id="claw-left" type="button" aria-label="Geser capit ke kiri">←</button>
+            <button class="btn btn-berry claw-drop" id="claw-drop" type="button"></button>
+            <button class="claw-control" id="claw-right" type="button" aria-label="Geser capit ke kanan">→</button>
+          </div>
+          <p class="claw-status" id="claw-status" role="status" aria-live="polite"></p>
+          <div class="claw-reward" id="claw-reward" hidden>
+            <span class="claw-envelope" aria-hidden="true">💌</span>
+            <h3 id="claw-win-title"></h3>
+            <p id="claw-win-message"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer"><p id="footer-text"></p></footer>
+  </main>
+
+  <!-- Lightbox foto -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau foto" hidden>
+    <button id="lb-close" class="lb-close" type="button" aria-label="Tutup">✕</button>
+    <figure class="lb-figure">
+      <div id="lb-photo" class="lb-photo"></div>
+      <figcaption>
+        <p id="lb-caption" class="lb-caption"></p>
+        <p id="lb-meta" class="lb-meta"></p>
+      </figcaption>
+      <div class="lb-controls">
+        <button id="lb-prev" class="lb-btn" type="button" aria-label="Foto sebelumnya">‹</button>
+        <span id="lb-count" class="lb-count" aria-live="polite"></span>
+        <button id="lb-next" class="lb-btn" type="button" aria-label="Foto berikutnya">›</button>
+      </div>
+    </figure>
+  </div>
+
+  <noscript><p style="position:fixed;inset:auto 0 0 0;z-index:99;background:#fff;padding:1rem;text-align:center">Halaman ini membutuhkan JavaScript agar bisa tampil.</p></noscript>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
